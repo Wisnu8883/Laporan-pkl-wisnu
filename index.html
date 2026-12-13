@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WISNU ARYA — Laporan PKL RED System</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="header">
+    <div class="wrap nav">
+      <a href="#perkenalan" class="logo" id="logo">WISNU </a>
+
+      <nav class="menu" id="menu" aria-label="Navigasi Utama">
+        <a href="#perkenalan" class="active">HOME</a>
+        <a href="#identitas">PERKENALAN</a>
+        <a href="#sejarah">SEJARAH &amp; VISI MISI</a>
+        <a href="#aplikasi">PRODUK</a>
+        <a href="#projek">PROJEK MAGANG</a>
+        <a href="#penutup">PENUTUP</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="link-btn" id="back-btn" hidden>&larr; KEMBALI</button>
+        <button type="button" class="menu-toggle" id="menu-btn" aria-label="Buka Menu" aria-expanded="false">
+          <span class="grid-dots-icon" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HALAMAN UTAMA -->
+  <main id="home-view">
+
+    <!-- HERO SECTION -->
+    <section id="perkenalan" class="avant-hero">
+      <div class="wrap hero-stage">
+
+        <div class="geo-circle" aria-hidden="true"></div>
+        <div class="geo-dot" aria-hidden="true"></div>
+
+        <div class="dark-slab" aria-hidden="true">
+          <svg viewBox="0 0 300 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="20" y1="0" x2="290" y2="140" stroke="#FFFFFF" stroke-width="1" />
+            <line x1="60" y1="110" x2="300" y2="230" stroke="#FFFFFF" stroke-width="1" />
+            <line x1="120" y1="210" x2="295" y2="310" stroke="#FFFFFF" stroke-width="1" />
+            <line x1="150" y1="315" x2="300" y2="395" stroke="#FFFFFF" stroke-width="1" />
+            <line x1="185" y1="410" x2="295" y2="475" stroke="#FFFFFF" stroke-width="1" />
+            <line x1="215" y1="180" x2="175" y2="265" stroke="#FFFFFF" stroke-width="1" />
+            <line x1="255" y1="320" x2="215" y2="415" stroke="#FFFFFF" stroke-width="1" />
+          </svg>
+        </div>
+
+        <div class="center-visual">
+          <img
+            id="hero-portrait-img"
+            src="image_298209.png"
+            alt="I Gusti Ngurah Bagus Wisnu Arya Putra"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x900/F8F8F6/111111?text=WISNU+ARYA+PUTRA';"
+          />
+
+          <input type="file" id="portrait-file-input" accept="image/*" hidden />
+
+          <button type="button" class="photo-upload-trigger" id="portrait-upload-btn" title="Unggah foto lokal dari perangkat">
+            GANTI FOTO
+          </button>
+        </div>
+
+        <div class="hero-left-block">
+          <h1>
+            LAPORAN PKL<br />
+            RED SYSTEM
+          </h1>
+
+          <a href="#projek" class="btn-black">LIHAT PROJEK</a>
+
+          <a href="#identitas" class="scroll-indicator">
+            <span class="scroll-line"></span>
+            <span>Scroll Down</span>
+          </a>
+        </div>
+
+        <div class="stage-dots" aria-hidden="true">
+          <span class="dot-active"></span>
+          <span></span>
+          <span></span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PERKENALAN -->
+    <section id="identitas" class="section border-top">
+      <div class="wrap grid-editorial">
+
+        <div class="col-label">
+          <h2>PERKENALAN</h2>
+          <p class="sub">Identitas Peserta PKL</p>
+        </div>
+
+        <div class="col-body">
+          <p class="lead">
+            Dokumentasi ini merangkum profil tempat praktik kerja industri, ekosistem produk digital yang dikembangkan perusahaan, serta hasil kontribusi projek selama masa magang di RED SYSTEM.
+          </p>
+
+          <dl class="meta-grid">
+            <div>
+              <dt>Nama Lengkap</dt>
+              <dd>I Gusti Ngurah Bagus Wisnu Arya Putra</dd>
+            </div>
+
+            <div>
+              <dt>Sekolah</dt>
+              <dd>SMK TI Bali Global Denpasar</dd>
+            </div>
+
+            <div>
+              <dt>Kompetensi Keahlian</dt>
+              <dd>Rekayasa Perangkat Lunak (RPL)</dd>
+            </div>
+
+            <div>
+              <dt>Tempat PKL</dt>
+              <dd>RED System (R.E.D Group)</dd>
+            </div>
+          </dl>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SEJARAH DAN VISI MISI -->
+    <section id="sejarah" class="section border-top">
+      <div class="wrap grid-editorial">
+
+        <div class="col-label">
+          <h2>SEJARAH &amp; VISI MISI</h2>
+          <p class="sub">Profil &amp; Latar Belakang</p>
+        </div>
+
+        <div class="col-body">
+          <div class="company-profile">
+            <h3>Red System (Konsultan TI &amp; Software House)</h3>
+
+            <p>
+              Red System adalah perusahaan konsultan teknologi informasi dan software house berbasis di Denpasar, Bali (bagian dari RED Group). Perusahaan ini berfokus membantu transformasi digital bagi bisnis dan UMKM melalui layanan pembuatan situs web, pengembangan aplikasi kustom, sistem ERP, integrasi sistem, serta otomatisasi proses bisnis di berbagai sektor industri.
+            </p>
+          </div>
+
+          <div class="vm-block">
+            <div class="vm-item">
+              <h3>VISI</h3>
+              <p class="vision">
+                Menjadi penyedia layanan bisnis terpadu (one-stop business service provider) terbesar dan paling tepercaya di Bali serta di seluruh Indonesia.
+              </p>
+            </div>
+
+            <div class="vm-item">
+              <h3>MISI</h3>
+              <p>
+                Membuat teknologi dapat bekerja dan diakses oleh semua orang, terutama dengan memberdayakan pelaku UMKM melalui pengembangan produk serta inovasi digital yang praktis dan berkelanjutan (seperti Forstaff, Akunta, RedPOS, Neo MR, dan Pulsain). Selain menghadirkan solusi teknologi yang cepat, akurat, dan berintegritas untuk pertumbuhan bisnis klien, perusahaan ini juga menjalankan misi sosial dengan berkontribusi positif kepada masyarakat melalui program tanggung jawab sosial (CSR) dan kegiatan amal.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRODUK RED SYSTEM -->
+    <section id="aplikasi" class="section border-top">
+      <div class="wrap">
+
+        <div class="apps-header">
+          <h2 class="section-heading-display">PRODUK RED SYSTEM</h2>
+          <p class="sub">Ekosistem Produk Digital &amp; Solusi Bisnis</p>
+        </div>
+
+        <div class="apps-grid-top">
+
+          <!-- FORSTAFF -->
+          <article class="rs-card rs-forstaff">
+            <div>
+              <div class="rs-brand-logo" aria-hidden="true">
+                <svg width="160" height="42" viewBox="0 0 180 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22 6L36 14V26L22 34L8 26V14L22 6Z" fill="#FFFFFF" fill-opacity="0.95"/>
+                  <path d="M16 17L28 11M16 24L28 18" stroke="#004BB5" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="17" cy="29" r="2.2" fill="#004BB5"/>
+                  <text x="46" y="29" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.02em">forstaff</text>
+                </svg>
+              </div>
+
+              <h3 class="rs-card-title">Forstaff</h3>
+              <p class="rs-card-sub">HR Management System</p>
+              <div class="rs-divider"></div>
+              <p class="rs-tagline">Manage Your People, Maximize Their Potential</p>
+            </div>
+
+            <button type="button" class="rs-explore-btn" data-app="forstaff">
+              Explore Forstaff <span>&#8599;</span>
+            </button>
+          </article>
+
+          <!-- AKUNTA -->
+          <article class="rs-card rs-akunta">
+            <div>
+              <div class="rs-brand-logo" aria-hidden="true">
+                <svg width="150" height="42" viewBox="0 0 170 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="8" width="28" height="28" rx="4" fill="#FFFFFF"/>
+                  <path d="M15 31L22 14L29 31M17.5 26H26.5" stroke="#E06210" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="43" y="31" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="500" font-size="25" letter-spacing="0.01em">kunta</text>
+                </svg>
+              </div>
+
+              <h3 class="rs-card-title">Akunta</h3>
+              <p class="rs-card-sub">Accounting &amp; Financial Management System</p>
+              <div class="rs-divider"></div>
+              <p class="rs-tagline">Smarter Accounting, Better Business Decisions.</p>
+            </div>
+
+            <button type="button" class="rs-explore-btn" data-app="akunta">
+              Explore Akunta <span>&#8599;</span>
+            </button>
+          </article>
+
+          <!-- REDPOS -->
+          <article class="rs-card rs-redpos">
+            <div>
+              <div class="rs-brand-logo" aria-hidden="true">
+                <svg width="155" height="42" viewBox="0 0 175 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14 14L24 8H36V14H25L18 19V29H31V23H24V18H36V34H14V14Z" fill="#FFFFFF"/>
+                  <text x="45" y="31" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="24" letter-spacing="0.06em">POS</text>
+                </svg>
+              </div>
+
+              <h3 class="rs-card-title">RedPOS</h3>
+              <p class="rs-card-sub">Point of Sale &amp; Business Management System</p>
+              <div class="rs-divider"></div>
+              <p class="rs-tagline">Sell Smarter, Manage Faster, Grow Bigger.</p>
+            </div>
+
+            <button type="button" class="rs-explore-btn" data-app="redpos">
+              Explore RedPOS <span>&#8599;</span>
+            </button>
+          </article>
+
+        </div>
+
+        <div class="apps-grid-bottom">
+
+          <!-- NEO MR -->
+          <article class="rs-card rs-neomr">
+            <div>
+              <div class="rs-brand-logo" aria-hidden="true">
+                <svg width="190" height="44" viewBox="0 0 210 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="16" y="26" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="22" letter-spacing="0.04em">NE</text>
+                  <circle cx="66" cy="18" r="11" fill="#FFFFFF"/>
+                  <path d="M66 9L72 18L66 27L60 18L66 9Z" fill="#00869B"/>
+                  <text x="82" y="26" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="22" letter-spacing="0.04em">MR</text>
+                  <text x="16" y="40" fill="#FFFFFF" fill-opacity="0.88" font-family="Plus Jakarta Sans, sans-serif" font-style="italic" font-size="8.5">A Compass of Your Health Care Business</text>
+                </svg>
+              </div>
+
+              <h3 class="rs-card-title">Neo MR</h3>
+              <p class="rs-card-sub">Electronic Medical Record System</p>
+              <div class="rs-divider"></div>
+              <p class="rs-tagline">Smarter Healthcare, Better Patient Care.</p>
+            </div>
+
+            <button type="button" class="rs-explore-btn" data-app="neomr">
+              Explore Neo MR <span>&#8599;</span>
+            </button>
+          </article>
+
+          <!-- PULSAIN -->
+          <article class="rs-card rs-pulsain">
+            <div>
+              <div class="rs-brand-logo" aria-hidden="true">
+                <svg width="165" height="44" viewBox="0 0 185 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 38V19C20 11.8 25.8 6 33 6C40.2 6 46 11.8 46 19C46 26.2 40.2 32 33 32H25V38H20ZM25 27H33C37.4 27 41 23.4 41 19C41 14.6 37.4 11 33 11C28.6 11 25 14.6 25 19V27Z" fill="#FFFFFF"/>
+                  <text x="54" y="30" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.02em">Pulsain</text>
+                </svg>
+              </div>
+
+              <h3 class="rs-card-title">Pulsain</h3>
+              <p class="rs-card-sub">PPOB &amp; Digital Payment System</p>
+              <div class="rs-divider"></div>
+              <p class="rs-tagline">One Platform, Endless Digital Transactions.</p>
+            </div>
+
+            <button type="button" class="rs-explore-btn" data-app="pulsain">
+              Explore Pulsain <span>&#8599;</span>
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HASIL PROJEK MAGANG -->
+    <section id="projek" class="section border-top">
+      <div class="wrap">
+
+        <div class="projek-head">
+          <h2 class="section-heading-display">HASIL PROJEK MAGANG</h2>
+          <p class="sub">Klik karya untuk membuka detail studi kasus</p>
+        </div>
+
+        <div class="showcase">
+
+          <article class="work" data-id="nusa-medika" tabindex="0" role="button" aria-label="Buka detail projek Nusa medika">
+            <img
+              src="rumah sakit new.png"
+              alt="Nusa medika"
+              onerror="this.src='https://placehold.co/1200x1080/E8E8E4/111111?text=Nusa+medika'"
+            />
+
+            <div class="work-overlay-card">
+              <span class="work-overlay-cat">Web Development — Hospital System</span>
+              <h3 class="work-overlay-title">Nusa medika</h3>
+            </div>
+          </article>
+
+          <article class="work" data-id="kilatfood" tabindex="0" role="button" aria-label="Buka detail projek KilatFood">
+            <img
+              src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80"
+              alt="KilatFood"
+              onerror="this.src='https://placehold.co/1200x1080/E8E8E4/111111?text=KilatFood'"
+            />
+
+            <div class="work-overlay-card">
+              <span class="work-overlay-cat">UI/UX Design — Fast Food Platform</span>
+              <h3 class="work-overlay-title">KilatFood</h3>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PENUTUP -->
+    <section id="penutup" class="section border-top">
+      <div class="wrap">
+        <p class="thanks">TERIMA KASIH</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- HALAMAN DETAIL PROJEK -->
+  <section id="detail-view" class="section" hidden aria-live="polite">
+    <div class="wrap">
+
+      <div class="detail-top">
+        <h1 id="d-title">Judul Projek</h1>
+        <span id="d-cat" class="sub">Kategori</span>
+      </div>
+
+      <div class="detail-cover">
+        <img id="d-main-img" src="" alt="" />
+      </div>
+
+      <div class="grid-editorial detail-body">
+        <dl class="meta-grid">
+          <div><dt>Peran</dt><dd id="d-role">—</dd></div>
+          <div><dt>Instansi PKL</dt><dd>RED System</dd></div>
+          <div><dt>Tools</dt><dd id="d-tools">—</dd></div>
+        </dl>
+
+        <div class="detail-prose">
+          <p id="d-desc1"></p>
+          <p id="d-desc2"></p>
+        </div>
+      </div>
+
+      <div class="detail-shots">
+        <figure>
+          <img id="d-sub1" src="" alt="" />
+          <figcaption id="d-cap1"></figcaption>
+        </figure>
+
+        <figure>
+          <img id="d-sub2" src="" alt="" />
+          <figcaption id="d-cap2"></figcaption>
+        </figure>
+      </div>
+
+      <div class="detail-bottom">
+        <button type="button" class="link-btn" id="back-footer">&larr; SEMUA PROJEK</button>
+        <button type="button" class="link-btn" id="next-btn">PROJEK BERIKUTNYA &rarr;</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL DETAIL PRODUK -->
+  <div class="app-modal-backdrop" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-app-title">
+    <div class="app-modal-box">
+
+      <div class="app-modal-banner" id="modal-app-banner">
+        <span id="modal-app-sub">Category</span>
+        <h3 id="modal-app-title">Nama Produk</h3>
+      </div>
+
+      <div class="app-modal-content">
+        <p id="modal-app-desc"></p>
+        <blockquote class="app-modal-tagline" id="modal-app-tagline"></blockquote>
+        <button type="button" class="app-modal-close" id="modal-app-close">TUTUP</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer border-top">
+    <div class="wrap foot-inner">
+      <span>I Gusti Ngurah Bagus Wisnu Arya Putra — SMK TI Bali Global Denpasar</span>
+      <span>RED System &bull; 2026</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

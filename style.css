@@ -1,0 +1,1201 @@
+
+/* ==================================================
+   DESIGN TOKENS
+================================================== */
+
+:root {
+  --bg: #F8F8F6;
+  --bg-pure: #FFFFFF;
+  --ink: #111111;
+  --muted: #5F5F5B;
+  --line: #E0E0DC;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system,
+    BlinkMacSystemFont, sans-serif;
+}
+
+/* RESET */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ==================================================
+   CONTAINER UMUM
+================================================== */
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3.25rem);
+}
+
+.section {
+  padding: clamp(4.5rem, 9vw, 8rem) 0;
+}
+
+.border-top {
+  border-top: 1px solid var(--line);
+}
+
+.sub {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ==================================================
+   1. NAVBAR
+================================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(248, 248, 246, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 74px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 2.5vw, 2.2rem);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.menu a {
+  position: relative;
+  padding-block: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.menu a:hover {
+  opacity: 0.6;
+}
+
+.menu a.active::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: var(--ink);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.link-btn {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  letter-spacing: 0.06em;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 1px;
+}
+
+.menu-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-dots-icon {
+  display: grid;
+  grid-template-columns: repeat(3, 3.5px);
+  gap: 3px;
+}
+
+.grid-dots-icon span {
+  width: 3.5px;
+  height: 3.5px;
+  background-color: var(--ink);
+  display: block;
+}
+
+/* ==================================================
+   2. HERO SECTION
+================================================== */
+
+.avant-hero {
+  position: relative;
+  padding: clamp(0.5rem, 1.5vw, 1.25rem) 0
+    clamp(2.5rem, 4.5vw, 4rem);
+  overflow: hidden;
+}
+
+.hero-stage {
+  position: relative;
+  min-height: clamp(560px, 76vh, 760px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Lingkaran dekorasi */
+
+.geo-circle {
+  position: absolute;
+  width: clamp(340px, 54vw, 720px);
+  height: clamp(340px, 54vw, 720px);
+  border-radius: 50%;
+  border: 1px solid rgba(17, 17, 17, 0.24);
+  top: 44%;
+  left: 58%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.geo-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--ink);
+  bottom: 6%;
+  left: 23%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Blok gelap */
+
+.dark-slab {
+  position: absolute;
+  width: clamp(135px, 23vw, 305px);
+  height: clamp(350px, 62vh, 550px);
+  background-color: #161616;
+  right: 0;
+  top: 45%;
+  transform: translateY(-50%);
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dark-slab svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.48;
+}
+
+/* Foto utama */
+
+.center-visual {
+  position: relative;
+  width: clamp(320px, 43vw, 560px);
+  max-width: 100%;
+  aspect-ratio: 0.95 / 1;
+  background: transparent;
+  z-index: 3;
+  overflow: visible;
+  margin-left: clamp(0rem, 3vw, 3.5rem);
+  transform: translateX(2%);
+}
+
+.center-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  mix-blend-mode: multiply;
+  filter: contrast(1.02);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 86%,
+    transparent 100%
+  );
+}
+
+/* Tombol ganti foto */
+
+.photo-upload-trigger {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: rgba(17, 17, 17, 0.85);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 0.85rem;
+  opacity: 0;
+  transition: opacity 0.2s ease,
+    background-color 0.2s ease;
+  z-index: 6;
+}
+
+.center-visual:hover .photo-upload-trigger,
+.photo-upload-trigger:focus-visible {
+  opacity: 1;
+}
+
+.photo-upload-trigger:hover {
+  background-color: #000000;
+}
+
+/* Judul utama */
+
+.hero-left-block {
+  position: absolute;
+  left: clamp(20px, 3vw, 45px);
+  top: 50%;
+  transform: translateY(-42%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 38%;
+  max-width: 470px;
+}
+
+.hero-left-block h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.5vw, 6.2rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.015em;
+  color: var(--ink);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  margin-bottom: 1.5rem;
+}
+
+.btn-black {
+  display: inline-block;
+  background-color: var(--ink);
+  color: var(--bg-pure);
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  letter-spacing: 0.12em;
+  padding: clamp(0.75rem, 1.2vw, 0.95rem)
+    clamp(1.6rem, 2.5vw, 2.3rem);
+  transition: background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.btn-black:hover {
+  background-color: #2E2E2E;
+  transform: translateY(-1px);
+}
+
+/* Scroll indicator */
+
+.scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  margin-left: 0.9rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.scroll-line {
+  width: 1px;
+  height: clamp(28px, 4vw, 42px);
+  background-color: var(--ink);
+  display: block;
+}
+
+.scroll-indicator span:last-child {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Nama pada foto */
+
+.portrait-name-tag {
+  position: absolute;
+  left: 58%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: 90%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.portrait-name-tag .tag-line {
+  display: none;
+}
+
+.portrait-name-tag span:last-child {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #111111;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Pagination */
+
+.stage-dots {
+  position: absolute;
+  bottom: 4.5%;
+  left: 59.5%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 4;
+}
+
+.stage-dots span {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background-color: var(--ink);
+}
+
+.stage-dots span.dot-active {
+  width: 20px;
+  height: 20px;
+  background-color: transparent;
+  border: 1px solid var(--ink);
+  position: relative;
+}
+
+.stage-dots span.dot-active::after {
+  content: "";
+  position: absolute;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background-color: var(--ink);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ==================================================
+   3. LAYOUT EDITORIAL
+================================================== */
+
+.grid-editorial {
+  display: grid;
+  grid-template-columns: 0.85fr 1.65fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.col-label h2,
+.section-heading-display {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  margin-bottom: 0.35rem;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  max-width: 56ch;
+  margin-bottom: 2.75rem;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.meta-grid dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+.meta-grid dd {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ==================================================
+   4. SEJARAH DAN VISI MISI
+================================================== */
+
+.company-profile h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+  color: var(--ink);
+}
+
+.company-profile p {
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+
+.vm-block {
+  margin-top: 3.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.vm-item h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.65rem;
+  font-weight: 400;
+}
+
+.vision {
+  font-size: 1.2rem;
+  line-height: 1.55;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.vm-item p:not(.vision) {
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.78;
+}
+
+/* ==================================================
+   5. PRODUK RED SYSTEM
+================================================== */
+
+.apps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 3rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.apps-grid-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.apps-grid-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.rs-card {
+  border-radius: 14px;
+  padding: 2.65rem 1.75rem 2.45rem;
+  color: #FFFFFF;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 390px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+}
+
+.rs-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+}
+
+.rs-forstaff {
+  background: linear-gradient(155deg, #004BB5 0%, #003587 100%);
+}
+
+.rs-akunta {
+  background: linear-gradient(155deg, #F07B22 0%, #E06210 100%);
+}
+
+.rs-redpos {
+  background: linear-gradient(155deg, #870F0A 0%, #5B0603 100%);
+}
+
+.rs-neomr {
+  background: linear-gradient(155deg, #00A8A8 0%, #00869B 100%);
+}
+
+.rs-pulsain {
+  background: linear-gradient(145deg, #2D49A6 0%, #4E8B63 65%, #75B332 100%);
+}
+
+.rs-brand-logo {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.35rem;
+}
+
+.rs-card-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.45rem;
+  color: #FFFFFF;
+}
+
+.rs-card-sub {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.45;
+  max-width: 26ch;
+}
+
+.rs-divider {
+  width: 34px;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.85);
+  margin: 1.25rem auto;
+  border-radius: 1px;
+}
+
+.rs-tagline {
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 26ch;
+  margin-bottom: 2rem;
+}
+
+.rs-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.85rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: linear-gradient(90deg, #D91432 0%, #6D0308 100%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s ease,
+    filter 0.25s ease,
+    box-shadow 0.25s ease;
+  margin-top: auto;
+}
+
+.rs-explore-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+}
+
+.rs-explore-btn:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+/* ==================================================
+   6. MODAL DETAIL PRODUK
+================================================== */
+
+.app-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(17, 17, 17, 0.65);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 60;
+}
+
+.app-modal-backdrop.open {
+  display: flex;
+}
+
+.app-modal-box {
+  background-color: var(--bg-pure);
+  color: var(--ink);
+  max-width: 520px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.app-modal-banner {
+  padding: 2rem 2rem 1.75rem;
+  color: #FFFFFF;
+}
+
+.app-modal-banner span {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  margin-bottom: 0.35rem;
+}
+
+.app-modal-banner h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-modal-content {
+  padding: 1.75rem 2rem 2rem;
+}
+
+.app-modal-content p {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+.app-modal-tagline {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--ink);
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--ink);
+  margin-bottom: 1.75rem;
+}
+
+.app-modal-close {
+  background-color: var(--ink);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  padding: 0.7rem 1.75rem;
+  border-radius: 4px;
+}
+
+.app-modal-close:hover {
+  background-color: #2E2E2E;
+}
+
+/* ==================================================
+   7. HASIL PROJEK MAGANG
+================================================== */
+
+.projek-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 3.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.work {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.6;
+  background-color: #E8E8E4;
+  cursor: pointer;
+}
+
+.work img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work:hover img {
+  transform: scale(1.035);
+}
+
+.work-overlay-card {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background-color: #141414;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  color: #FFFFFF;
+  z-index: 2;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease;
+}
+
+.work:hover .work-overlay-card {
+  transform: translateY(-2px);
+  background-color: #1A1A1A;
+}
+
+.work-overlay-cat {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.01em;
+}
+
+.work-overlay-title {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+/* ==================================================
+   8. PENUTUP
+================================================== */
+
+.thanks {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 13.5vw, 11.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+/* ==================================================
+   9. FOOTER
+================================================== */
+
+.footer {
+  padding: 2.5rem 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ==================================================
+   10. DETAIL PROJEK
+================================================== */
+
+.detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.detail-top h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.detail-cover {
+  margin-bottom: 3.5rem;
+  background: #E8E8E4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.detail-cover img {
+  aspect-ratio: 16 / 8.5;
+}
+
+.detail-body .meta-grid {
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+.detail-prose p {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+}
+
+.detail-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 4rem 0;
+}
+
+.detail-shots img {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.75rem;
+  background: #E8E8E4;
+  border-radius: 8px;
+}
+
+.detail-shots figcaption {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.detail-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ==================================================
+   11. RESPONSIVE TABLET
+================================================== */
+
+@media (max-width: 960px) {
+  .apps-grid-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .apps-grid-bottom {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 100%;
+  }
+
+  .hero-left-block {
+    left: 15px;
+    width: 36%;
+  }
+
+  .hero-left-block h1 {
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+  }
+
+  .center-visual {
+    width: 45vw;
+    margin-left: 8%;
+  }
+}
+
+/* ==================================================
+   12. RESPONSIVE MOBILE
+================================================== */
+
+@media (max-width: 720px) {
+
+  /* Navbar mobile */
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 74px;
+    left: 0;
+    right: 0;
+    background-color: var(--bg);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem clamp(1.25rem, 4vw, 3.25rem);
+    border-bottom: 1px solid var(--line);
+    gap: 1rem;
+  }
+
+  .menu.open {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  /* Hero mobile */
+
+  .hero-stage {
+    min-height: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding-top: 1.25rem;
+    padding-bottom: 3rem;
+  }
+
+  .center-visual {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 0.95 / 1;
+    margin: 0 auto;
+    order: 1;
+    transform: none;
+  }
+
+  .photo-upload-trigger {
+    opacity: 1;
+  }
+
+  .hero-left-block {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    margin-top: -0.5rem;
+    padding: 0 20px;
+    order: 2;
+  }
+
+  .hero-left-block h1 {
+    font-size: clamp(3rem, 13vw, 5rem);
+    line-height: 0.95;
+  }
+
+  .dark-slab {
+    width: 38%;
+    height: 220px;
+    right: 0;
+    top: 0;
+    transform: none;
+    opacity: 0.9;
+  }
+
+  .geo-circle {
+    width: 280px;
+    height: 280px;
+    left: 60%;
+    top: 34%;
+  }
+
+  /* Nama pada foto */
+
+  .portrait-name-tag {
+    left: 50%;
+    top: 55%;
+    max-width: 95%;
+  }
+
+  .portrait-name-tag span:last-child {
+    font-size: clamp(0.95rem, 4vw, 1.4rem);
+  }
+
+  /* Elemen dekorasi */
+
+  .stage-dots,
+  .geo-dot {
+    display: none;
+  }
+
+  /* Scroll */
+
+  .scroll-indicator {
+    flex-direction: row;
+    margin-left: 0;
+    margin-top: 1.75rem;
+  }
+
+  .scroll-line {
+    width: 36px;
+    height: 1px;
+  }
+
+  .scroll-indicator span:last-child {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  /* Layout */
+
+  .grid-editorial,
+  .showcase,
+  .detail-shots {
+    grid-template-columns: 1fr;
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================================
+   13. RESPONSIVE HP KECIL
+================================================== */
+
+@media (max-width: 600px) {
+  .apps-grid-top,
+  .apps-grid-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .rs-card {
+    min-height: 350px;
+  }
+
+  .app-modal-content {
+    padding: 1.5rem;
+  }
+
+  .app-modal-banner {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .center-visual {
+    max-width: 340px;
+  }
+
+  .hero-left-block h1 {
+    font-size: clamp(2.65rem, 12vw, 3.8rem);
+  }
+
+  .portrait-name-tag {
+    left: 50%;
+    top: 55%;
+  }
+
+  .portrait-name-tag span:last-child {
+    font-size: 0.95rem;
+  }
+
+  .dark-slab {
+    height: 200px;
+  }
+
+  .detail-top h1 {
+    font-size: 2.4rem;
+  }
+
+  .work-overlay-card {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 1rem;
+  }
+}
+
+/* ==================================================
+   14. AKSESIBILITAS
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
